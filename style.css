@@ -1,0 +1,275 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #0b1120;
+    --card: #111c2e;
+    --accent: #34d399;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #293548;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 560px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.brand {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 8px 0;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.analyzer {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.password-input {
+    display: flex;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.password-input:focus-within {
+    border-color: var(--accent);
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 16px;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+#togglePassword {
+    padding: 0 16px;
+    background: transparent;
+    border: none;
+    color: var(--accent);
+}
+
+.strength-meter {
+    height: 7px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 18px;
+}
+
+#strengthBar {
+    width: 0%;
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s, background 0.3s;
+}
+
+#strengthText {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.requirements {
+    border-top: 1px solid var(--border);
+    margin-top: 22px;
+    padding-top: 20px;
+}
+
+h2 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.requirements ul {
+    list-style: none;
+}
+
+.requirements li {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 8px;
+    transition: color 0.2s;
+}
+
+.requirements li::before {
+    content: "○";
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.requirements li.valid {
+    color: var(--accent);
+}
+
+.requirements li.valid::before {
+    content: "✓";
+}
+
+.feedback {
+    background: var(--background);
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.feedback h2 {
+    margin-bottom: 6px;
+}
+
+.feedback p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.actions button {
+    flex: 1;
+    padding: 13px 10px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+#generatePassword {
+    background: var(--accent);
+    color: #052e24;
+    border: 1px solid var(--accent);
+}
+
+#generatePassword:hover {
+    background: #6ee7b7;
+}
+
+#copyPassword {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+#copyPassword:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+#status {
+    text-align: center;
+    font-size: 12px;
+    color: var(--accent);
+    margin-top: 10px;
+    min-height: 18px;
+}
+
+.privacy {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    margin-top: 18px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+footer p:first-child {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .analyzer {
+        padding: 20px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

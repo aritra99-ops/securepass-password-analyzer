@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecurePass | Password Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <span class="brand">SECUREPASS</span>
+            <h1>Password Analyzer</h1>
+            <p>Evaluate your password. Strengthen your security.</p>
+        </header>
+
+        <section class="analyzer">
+            <label for="password">Enter a password</label>
+
+            <div class="password-input">
+                <input type="password" id="password"
+                    placeholder="Enter your password"
+                    autocomplete="new-password"
+                    spellcheck="false">
+                <button type="button" id="togglePassword">
+                    Show
+                </button>
+            </div>
+
+            <div class="strength-meter">
+                <div id="strengthBar"></div>
+            </div>
+
+            <p id="strengthText" aria-live="polite">
+                Password strength: Not evaluated
+            </p>
+
+            <div class="requirements">
+                <h2>Password Requirements</h2>
+                <ul>
+                    <li id="length">At least 12 characters</li>
+                    <li id="uppercase">Uppercase letter</li>
+                    <li id="lowercase">Lowercase letter</li>
+                    <li id="number">At least one number</li>
+                    <li id="special">Special character</li>
+                </ul>
+            </div>
+
+            <div class="feedback">
+                <h2>Security Recommendations</h2>
+                <p id="suggestions" aria-live="polite">
+                    Enter a password to receive suggestions.
+                </p>
+            </div>
+
+            <div class="actions">
+                <button id="generatePassword" type="button">
+                    Generate Password
+                </button>
+                <button id="copyPassword" type="button">
+                    Copy Password
+                </button>
+            </div>
+
+            <p id="status" aria-live="polite"></p>
+        </section>
+
+        <p class="privacy">
+            Your passwords are analyzed locally and are never
+            stored or transmitted.
+        </p>
+
+        <footer>
+            <p>Developed by Aritra Mandal</p>
+            <p>Pinnacle Labs | Cybersecurity Internship 2026</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
